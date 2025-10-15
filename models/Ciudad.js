@@ -1,0 +1,20 @@
+module.exports = (sequelize, DataTypes) => {
+  const Ciudad = sequelize.define(
+    "Ciudad",
+    {
+      id_ciudad: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+      },
+      nombre: { type: DataTypes.STRING, allowNull: false },
+      id_provincia: { type: DataTypes.INTEGER, allowNull: false },
+    },
+    {
+      tableName: "ciudades",
+      timestamps: false,
+    }
+  );
+
+  return Ciudad;
+};
